@@ -1,0 +1,11 @@
+MtndaleAccuWeather
+Copyright 2026 MtndaleRedneck
+
+This project is licensed under the GNU General Public License version 3; see LICENSE for the full terms.
+
+AccuWeather patches
+-------------------
+The places where the AccuWeather Premium+ and Firebase hooks attach follow the public patches of
+KnownnPatches (https://github.com/NotknownnA/KnownnPatches) and JoFSlash
+(https://github.com/JoFSlash/morphe-patches), both under the GNU General Public License version 3, the license of this
+project.

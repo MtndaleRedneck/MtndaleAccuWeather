@@ -1,0 +1,46 @@
+name: privacy-guard
+on:
+  pull_request:
+  push:
+    branches: ['**']
+    tags: ['**']
+  release:
+    types: [created, published]
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  privacy-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Release notes label each changed app (pending version only)
+        run: python3 scripts/check_release_notes.py
+      - name: Oxford commas
+        run: python3 scripts/check_oxford_commas.py
+      - name: Scan private patterns when configured
+        env:
+          PG_PATTERNS: ${{ secrets.PRIVACY_GUARD_PATTERNS }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ -z "$PG_PATTERNS" ]; then
+            echo "PRIVACY_GUARD_PATTERNS not set yet; skipping private-pattern scan."
+            exit 0
+          fi
+          umask 077
+          printf '%s' "$PG_PATTERNS" > "$RUNNER_TEMP/pg.txt"
+          BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          case "$BASE" in 0000000*|"") BASE="";; esac
+          if [ -z "$BASE" ]; then
+            BASE=$(git merge-base "origin/$DEFAULT_BRANCH" HEAD 2>/dev/null || true)
+          fi
+          if [ -n "$BASE" ]; then
+            python3 .github/privacy_scan.py "$RUNNER_TEMP/pg.txt" --base "$BASE" --head HEAD
+          else
+            python3 .github/privacy_scan.py "$RUNNER_TEMP/pg.txt" --tree --head HEAD
+          fi
+          rc=$?
+          rm -f "$RUNNER_TEMP/pg.txt"
+          exit $rc
