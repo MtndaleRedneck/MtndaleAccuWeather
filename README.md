@@ -26,3 +26,6 @@ This is an independent project licensed under [GPLv3](LICENSE). See [our notice]
 |---|---|---|---|---|
 | 1 | [**AccuWeather**](PATCHES.md#accuweather-comaccuweatherandroid) | 2 | `21.2.3-1-rc` | [`com.accuweather.android`](https://play.google.com/store/apps/details?id=com.accuweather.android) |
 <!-- PATCHES_END -->
+
+<!-- mtndale exact release source -->
+Current feed: [release notes](https://github.com/MtndaleRedneck/MtndaleAccuWeather/releases/tag/v1.0.0) and [exact corresponding source and build files](https://github.com/MtndaleRedneck/MtndaleAccuWeather/tree/v1.0.0). See the [tagged GPLv3](https://github.com/MtndaleRedneck/MtndaleAccuWeather/blob/v1.0.0/LICENSE) and [tagged attribution](https://github.com/MtndaleRedneck/MtndaleAccuWeather/blob/v1.0.0/NOTICE).
