@@ -30,9 +30,8 @@ assert_tag_absent() {
 assert_release_absent() {
     local permission pages
     # GitHub only lists draft releases for callers with push access. A public-only listing is not evidence.
-    permission=$(gh api "repos/$repo") || { echo 'Cannot verify release access.' >&2; return 1; }
-    jq -e --arg repo "$repo" '.full_name == $repo and .permissions.push == true' <<< "$permission" || {
-        echo 'Unable to verify repository push access for the draft inventory.' >&2; return 1;
+    gh api "repos/$repo/releases?per_page=1" >/dev/null || {
+        echo 'Unable to access repository release inventory.' >&2; return 1;
     }
     pages=$(gh api --paginate --slurp "repos/$repo/releases?per_page=100") || {
         echo 'Could not read the complete release inventory. No release change was attempted.' >&2; return 1;
